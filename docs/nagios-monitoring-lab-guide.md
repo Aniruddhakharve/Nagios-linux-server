@@ -144,7 +144,7 @@ id apache
 
 ```bash
 cd /tmp
-wget [https://github.com/NagiosEnterprises/nagioscore/releases/download/nagios-4.5.9/nagios-4.5.9.tar.gz](https://github.com/NagiosEnterprises/nagioscore/releases/download/nagios-4.5.9/nagios-4.5.9.tar.gz)
+wget https://github.com/NagiosEnterprises/nagioscore/releases/download/nagios-4.5.9/nagios-4.5.9.tar.gz
 ```
 
 ### 2.6 Extract the archive and enter the source directory
@@ -267,7 +267,7 @@ Notice `/usr/local/nagios/libexec` was empty after Step 3. Compiling **Nagios Pl
 
 ```bash
 cd /tmp
-wget [https://github.com/nagios-plugins/nagios-plugins/releases/download/release-2.4.12/nagios-plugins-2.4.12.tar.gz](https://github.com/nagios-plugins/nagios-plugins/releases/download/release-2.4.12/nagios-plugins-2.4.12.tar.gz)
+wget https://github.com/nagios-plugins/nagios-plugins/releases/download/release-2.4.12/nagios-plugins-2.4.12.tar.gz
 tar xzf nagios-plugins-2.4.12.tar.gz
 cd nagios-plugins-2.4.12/
 ```
@@ -382,7 +382,7 @@ Before adding your remote host, confirm that Apache authentication works and Nag
 ### Procedure
 1. Open a web browser and navigate to:
    ```text
-   [http://192.168.93.131/nagios/](http://192.168.93.131/nagios/)
+   http://192.168.93.131/nagios/
    ```
 2. Log in with:
    * **Username:** `nagiosadmin`

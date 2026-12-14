@@ -166,13 +166,14 @@ flowchart LR
 Nagios-linux-server/
 ├── README.md                                     # Portfolio overview, architecture, walkthrough, and verification proof
 ├── LICENSE                                       # Repository license
+├── .gitignore
 ├── assets/
 │   ├── diagrams/
 │   │   ├── nagios-architecture-dark.svg          # Animated Nagios Core architecture diagram (dark theme)
 │   │   ├── nagios-architecture-light.svg         # Animated Nagios Core architecture diagram (light theme)
 │   │   ├── nagios-check-lifecycle-dark.svg       # Animated active check and web command flow (dark theme)
 │   │   └── nagios-check-lifecycle-light.svg      # Animated active check and web command flow (light theme)
-│   └── icons/                                    # Reserved for custom repository icons
+│    
 ├── docs/
 │   └── nagios-monitoring-lab-guide.md            # Complete 8-step reproducible lab guide with per-command explanations
 └── screenshots/
