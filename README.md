@@ -66,7 +66,7 @@ Manual server checks do not scale across multi-host Linux environments: an unres
 
 <div align="center">
 
-<a href="https://skillicons.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=linux%2Credhat%2Cbash%2Cvim%2Cgit%2Cgithub&amp;theme=dark" /><source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=linux%2Credhat%2Cbash%2Cvim%2Cgit%2Cgithub&amp;theme=light" /><img src="https://skillicons.dev/icons?i=linux%2Credhat%2Cbash%2Cvim%2Cgit%2Cgithub&amp;theme=light" alt="Linux, Red Hat, Bash, Vim, Git, GitHub" height="48" /></picture></a>
+<a href="https://skillicons.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=linux%2Credhat%2Cbash%2Cvim%2Cgit%2Cgithub&theme=dark" /><source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=linux%2Credhat%2Cbash%2Cvim%2Cgit%2Cgithub&theme=light" /><img src="https://skillicons.dev/icons?i=linux%2Credhat%2Cbash%2Cvim%2Cgit%2Cgithub&theme=light" alt="Linux, Red Hat, Bash, Vim, Git, GitHub" height="48" /></picture></a> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/nagios-icon-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/icons/nagios-icon-light.svg" /><img src="assets/icons/nagios-icon-light.svg" alt="Nagios Core Monitoring" height="48" /></picture>
 
 </div>
 
@@ -173,7 +173,9 @@ Nagios-linux-server/
 │   │   ├── nagios-architecture-light.svg         # Animated Nagios Core architecture diagram (light theme)
 │   │   ├── nagios-check-lifecycle-dark.svg       # Animated active check and web command flow (dark theme)
 │   │   └── nagios-check-lifecycle-light.svg      # Animated active check and web command flow (light theme)
-│    
+│   └── icons/
+│       ├── nagios-icon-dark.svg                  # Custom Nagios Core Tech Stack icon (dark theme)
+│       └── nagios-icon-light.svg                 # Custom Nagios Core Tech Stack icon (light theme)   
 ├── docs/
 │   └── nagios-monitoring-lab-guide.md            # Complete 8-step reproducible lab guide with per-command explanations
 └── screenshots/
