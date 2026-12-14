@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 400" width="1100" height="400" role="img" aria-labelledby="arch-title-light arch-desc-light">
+  <title id="arch-title-light">Nagios Core 4.5.9 Monitoring Architecture on CentOS Stream 10</title>
+  <desc id="arch-desc-light">Left-to-right flow showing an Admin Browser accessing Apache httpd 2.4.63 on Alpha (192.168.93.131) over HTTP 80/tcp, Nagios Core 4.5.9 executing plugins, and active PING and SSH checks against Client (192.168.93.130).</desc>
+  <defs>
+    <marker id="arrow-blue-light" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0969da" />
+    </marker>
+    <marker id="arrow-purple-light" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8250df" />
+    </marker>
+    <marker id="arrow-green-light" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1a7f37" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1100" height="400" fill="#ffffff" rx="10" />
+
+  <!-- Header -->
+  <text x="32" y="38" fill="#1f2328" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">Nagios Core 4.5.9 Monitoring Architecture (CentOS Stream 10)</text>
+  <text x="32" y="58" fill="#656d76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">LAN Subnet: 192.168.93.0/24  |  SELinux: Enforcing  |  firewalld: Active</text>
+
+  <!-- Node 1: Admin Browser -->
+  <rect x="32" y="128" width="208" height="164" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1" />
+  <rect x="33" y="129" width="206" height="3" rx="1.5" fill="#0969da" />
+  <circle cx="52" cy="154" r="5" fill="#0969da">
+    <animate attributeName="opacity" values="0.55;1;0.55" dur="3.2s" repeatCount="indefinite" />
+  </circle>
+  <text x="66" y="159" fill="#1f2328" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600">Admin Browser</text>
+  <text x="46" y="185" fill="#656d76" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Web Dashboard Client</text>
+  <text x="46" y="212" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">/nagios/</text>
+  <text x="46" y="234" fill="#656d76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">User: nagiosadmin</text>
+  <text x="46" y="256" fill="#656d76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">Auth: HTTP Basic</text>
+  <text x="46" y="278" fill="#0969da" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">TCP 80/http</text>
+
+  <!-- Container: Alpha Server -->
+  <rect x="312" y="84" width="466" height="276" rx="10" fill="none" stroke="#8250df" stroke-width="1.2" stroke-dasharray="6 4" />
+  <text x="328" y="106" fill="#8250df" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">Alpha (192.168.93.131/24 · ens33 · Kernel 6.12.0-277.el10)</text>
+
+  <!-- Sub-card A: Apache httpd -->
+  <rect x="332" y="128" width="194" height="164" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1" />
+  <rect x="333" y="129" width="192" height="3" rx="1.5" fill="#8250df" />
+  <text x="346" y="156" fill="#1f2328" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600">Apache httpd 2.4.63</text>
+  <text x="346" y="178" fill="#656d76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">PHP 8.3.37 + CGIs</text>
+  <text x="346" y="204" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">share/ : content_t</text>
+  <text x="346" y="224" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">sbin/  : script_t</text>
+  <text x="346" y="244" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">var/rw : rw_content_t</text>
+  <text x="346" y="274" fill="#656d76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">htpasswd.users (640)</text>
+
+  <!-- Sub-card B: Nagios Core + Plugins -->
+  <rect x="564" y="128" width="194" height="164" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1" />
+  <rect x="565" y="129" width="192" height="3" rx="1.5" fill="#8250df" />
+  <circle cx="582" cy="152" r="5" fill="#1a7f37">
+    <animate attributeName="opacity" values="0.5;1;0.5" dur="2.8s" repeatCount="indefinite" />
+  </circle>
+  <text x="595" y="156" fill="#1f2328" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600">Nagios Core 4.5.9</text>
+  <text x="578" y="178" fill="#656d76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">Plugins 2.4.12</text>
+  <text x="578" y="204" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">/usr/local/nagios/</text>
+  <text x="578" y="224" fill="#656d76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">etc/objects/hosts.cfg</text>
+  <text x="578" y="244" fill="#656d76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">libexec/check_ping</text>
+  <text x="578" y="264" fill="#656d76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">libexec/check_ssh</text>
+  <text x="578" y="282" fill="#1a7f37" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">2 hosts · 10 services</text>
+
+  <!-- Bottom security strip inside Alpha -->
+  <rect x="332" y="310" width="426" height="34" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1" />
+  <text x="346" y="331" fill="#1a7f37" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">firewalld: http (80/tcp)  |  SELinux: Enforcing  |  nagcmd: nagios, apache</text>
+
+  <!-- Node 3: Client VM -->
+  <rect x="858" y="128" width="210" height="164" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1" />
+  <rect x="859" y="129" width="208" height="3" rx="1.5" fill="#1a7f37" />
+  <circle cx="878" cy="154" r="5" fill="#1a7f37">
+    <animate attributeName="opacity" values="0.5;1;0.5" dur="3.0s" repeatCount="indefinite" />
+  </circle>
+  <text x="892" y="159" fill="#1f2328" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600">Client VM (Target)</text>
+  <text x="872" y="184" fill="#656d76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">192.168.93.130/24</text>
+  <text x="872" y="206" fill="#656d76" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12">CentOS Stream 10</text>
+  <text x="872" y="234" fill="#1a7f37" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">PING: OK (2.25 ms)</text>
+  <text x="872" y="256" fill="#1a7f37" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">SSH : OpenSSH 9.9</text>
+  <text x="872" y="278" fill="#656d76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">Status: UP (0% loss)</text>
+
+  <!-- Arrow 1: Browser -> httpd -->
+  <path id="arch-p1-light" d="M 240 210 L 328 210" fill="none" stroke="#0969da" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow-blue-light)">
+    <animate attributeName="stroke-dashoffset" from="20" to="0" dur="2.6s" repeatCount="indefinite" />
+  </path>
+  <text x="284" y="198" text-anchor="middle" fill="#0969da" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">HTTP :80</text>
+  <circle r="3.5" fill="#0969da" opacity="0">
+    <animateMotion dur="2.8s" repeatCount="indefinite" path="M 240 210 L 328 210" />
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="2.8s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- Arrow 2: httpd <-> Nagios -->
+  <path id="arch-p2-light" d="M 526 210 L 560 210" fill="none" stroke="#8250df" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrow-purple-light)">
+    <animate attributeName="stroke-dashoffset" from="16" to="0" dur="2.6s" repeatCount="indefinite" />
+  </path>
+  <text x="543" y="198" text-anchor="middle" fill="#8250df" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">CGI</text>
+
+  <!-- Arrow 3: Nagios -> Client (ICMP + SSH) -->
+  <path id="arch-p3-light" d="M 758 190 L 854 190" fill="none" stroke="#1a7f37" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow-green-light)">
+    <animate attributeName="stroke-dashoffset" from="20" to="0" dur="2.6s" repeatCount="indefinite" />
+  </path>
+  <text x="806" y="178" text-anchor="middle" fill="#1a7f37" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">ICMP PING</text>
+  <circle r="3.5" fill="#1a7f37" opacity="0">
+    <animateMotion dur="3.0s" repeatCount="indefinite" path="M 758 190 L 854 190" />
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="3.0s" repeatCount="indefinite" />
+  </circle>
+
+  <path id="arch-p4-light" d="M 758 236 L 854 236" fill="none" stroke="#1a7f37" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow-green-light)">
+    <animate attributeName="stroke-dashoffset" from="20" to="0" dur="2.6s" repeatCount="indefinite" />
+  </path>
+  <text x="806" y="224" text-anchor="middle" fill="#1a7f37" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">TCP 22 SSH</text>
+  <circle r="3.5" fill="#1a7f37" opacity="0">
+    <animateMotion dur="3.2s" repeatCount="indefinite" path="M 758 236 L 854 236" />
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="3.2s" repeatCount="indefinite" />
+  </circle>
+</svg>

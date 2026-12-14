@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 400" width="1100" height="400" role="img" aria-labelledby="life-title-dark life-desc-dark">
+  <title id="life-title-dark">Active Service Check and External Command Lifecycle</title>
+  <desc id="life-desc-dark">Two horizontal tracks showing how Nagios Core schedules active plugin checks against Client and how browser commands pass through Apache and nagcmd to the Nagios command pipe.</desc>
+  <defs>
+    <marker id="l-arrow-green-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3fb950" />
+    </marker>
+    <marker id="l-arrow-blue-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff" />
+    </marker>
+    <marker id="l-arrow-purple-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#bc8cff" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1100" height="400" fill="#0d1117" rx="10" />
+
+  <!-- Header -->
+  <text x="32" y="38" fill="#e6edf3" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">Active Check Execution &amp; Web Command Flow</text>
+  <text x="32" y="58" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">Track 1: Scheduled Plugin Execution (5m interval)  |  Track 2: Authenticated Web UI Commands (nagcmd)</text>
+
+  <!-- TRACK 1 LABEL -->
+  <text x="32" y="92" fill="#3fb950" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">TRACK 1 · ACTIVE SERVICE CHECK PIPELINE</text>
+
+  <!-- T1 Box 1 -->
+  <rect x="32" y="104" width="212" height="104" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
+  <rect x="33" y="105" width="210" height="3" rx="1.5" fill="#bc8cff" />
+  <text x="46" y="132" fill="#e6edf3" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600">1. Nagios Scheduler</text>
+  <text x="46" y="156" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">nagios.service</text>
+  <text x="46" y="176" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">check_interval: 5m</text>
+  <text x="46" y="196" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">retry_interval: 1m</text>
+
+  <!-- T1 Box 2 -->
+  <rect x="308" y="104" width="212" height="104" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
+  <rect x="309" y="105" width="210" height="3" rx="1.5" fill="#bc8cff" />
+  <text x="322" y="132" fill="#e6edf3" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600">2. Plugin Execution</text>
+  <text x="322" y="156" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">/usr/local/nagios/libexec/</text>
+  <text x="322" y="176" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">check_ping · check_ssh</text>
+  <text x="322" y="196" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">Run as user: nagios</text>
+
+  <!-- T1 Box 3 -->
+  <rect x="584" y="104" width="212" height="104" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
+  <rect x="585" y="105" width="210" height="3" rx="1.5" fill="#58a6ff" />
+  <text x="598" y="132" fill="#e6edf3" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600">3. Target Probe</text>
+  <text x="598" y="156" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">Client (192.168.93.130)</text>
+  <text x="598" y="176" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">ICMP Echo + TCP 22</text>
+  <text x="598" y="196" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">Warn 100ms / Crit 500ms</text>
+
+  <!-- T1 Box 4 -->
+  <rect x="856" y="104" width="212" height="104" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
+  <rect x="857" y="105" width="210" height="3" rx="1.5" fill="#3fb950" />
+  <circle cx="874" cy="128" r="4.5" fill="#3fb950">
+    <animate attributeName="opacity" values="0.5;1;0.5" dur="2.8s" repeatCount="indefinite" />
+  </circle>
+  <text x="886" y="132" fill="#e6edf3" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600">4. Status &amp; Dashboard</text>
+  <text x="870" y="156" fill="#3fb950" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">Exit 0: OK (HARD 1/5)</text>
+  <text x="870" y="176" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">PING: 2.25 ms, 0% loss</text>
+  <text x="870" y="196" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">SSH : OpenSSH 9.9</text>
+
+  <!-- T1 Arrows -->
+  <path d="M 244 156 L 304 156" fill="none" stroke="#bc8cff" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#l-arrow-purple-dark)">
+    <animate attributeName="stroke-dashoffset" from="16" to="0" dur="2.6s" repeatCount="indefinite" />
+  </path>
+  <text x="274" y="146" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">worker</text>
+
+  <path d="M 520 156 L 580 156" fill="none" stroke="#58a6ff" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#l-arrow-blue-dark)">
+    <animate attributeName="stroke-dashoffset" from="16" to="0" dur="2.6s" repeatCount="indefinite" />
+  </path>
+  <text x="550" y="146" text-anchor="middle" fill="#58a6ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">LAN</text>
+  <circle r="3.5" fill="#58a6ff" opacity="0">
+    <animateMotion dur="2.8s" repeatCount="indefinite" path="M 520 156 L 580 156" />
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="2.8s" repeatCount="indefinite" />
+  </circle>
+
+  <path d="M 796 156 L 852 156" fill="none" stroke="#3fb950" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#l-arrow-green-dark)">
+    <animate attributeName="stroke-dashoffset" from="16" to="0" dur="2.6s" repeatCount="indefinite" />
+  </path>
+  <text x="824" y="146" text-anchor="middle" fill="#3fb950" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">rc=0</text>
+  <circle r="3.5" fill="#3fb950" opacity="0">
+    <animateMotion dur="2.8s" repeatCount="indefinite" path="M 796 156 L 852 156" />
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="2.8s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- TRACK 2 LABEL -->
+  <text x="32" y="250" fill="#58a6ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">TRACK 2 · EXTERNAL WEB COMMAND PIPE (SELINUX ENFORCING)</text>
+
+  <!-- T2 Box 1 -->
+  <rect x="32" y="264" width="212" height="104" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
+  <rect x="33" y="265" width="210" height="3" rx="1.5" fill="#58a6ff" />
+  <text x="46" y="292" fill="#e6edf3" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600">1. Admin Action</text>
+  <text x="46" y="316" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">Re-schedule check</text>
+  <text x="46" y="336" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">User: nagiosadmin</text>
+  <text x="46" y="356" fill="#58a6ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">POST /nagios/cgi-bin/</text>
+
+  <!-- T2 Box 2 -->
+  <rect x="308" y="264" width="212" height="104" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
+  <rect x="309" y="265" width="210" height="3" rx="1.5" fill="#bc8cff" />
+  <text x="322" y="292" fill="#e6edf3" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600">2. Apache cmd.cgi</text>
+  <text x="322" y="316" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">User: apache (uid 48)</text>
+  <text x="322" y="336" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">Group: nagcmd (1001)</text>
+  <text x="322" y="356" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">httpd_sys_script_exec_t</text>
+
+  <!-- T2 Box 3 -->
+  <rect x="584" y="264" width="212" height="104" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
+  <rect x="585" y="265" width="210" height="3" rx="1.5" fill="#bc8cff" />
+  <text x="598" y="292" fill="#e6edf3" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600">3. Command Pipe</text>
+  <text x="598" y="316" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">var/rw/nagios.cmd</text>
+  <text x="598" y="336" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">Mode: 2775 nagios:nagcmd</text>
+  <text x="598" y="356" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">httpd_sys_rw_content_t</text>
+
+  <!-- T2 Box 4 -->
+  <rect x="856" y="264" width="212" height="104" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
+  <rect x="857" y="265" width="210" height="3" rx="1.5" fill="#3fb950" />
+  <text x="870" y="292" fill="#e6edf3" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600">4. Core Worker</text>
+  <text x="870" y="316" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">User: nagios (uid 980)</text>
+  <text x="870" y="336" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">Reads command pipe</text>
+  <text x="870" y="356" fill="#3fb950" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">Executes immediate check</text>
+
+  <!-- T2 Arrows -->
+  <path d="M 244 316 L 304 316" fill="none" stroke="#58a6ff" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#l-arrow-blue-dark)">
+    <animate attributeName="stroke-dashoffset" from="16" to="0" dur="2.6s" repeatCount="indefinite" />
+  </path>
+  <text x="274" y="306" text-anchor="middle" fill="#58a6ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">HTTP</text>
+
+  <path d="M 520 316 L 580 316" fill="none" stroke="#bc8cff" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#l-arrow-purple-dark)">
+    <animate attributeName="stroke-dashoffset" from="16" to="0" dur="2.6s" repeatCount="indefinite" />
+  </path>
+  <text x="550" y="306" text-anchor="middle" fill="#bc8cff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">write</text>
+  <circle r="3.5" fill="#bc8cff" opacity="0">
+    <animateMotion dur="3.0s" repeatCount="indefinite" path="M 520 316 L 580 316" />
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="3.0s" repeatCount="indefinite" />
+  </circle>
+
+  <path d="M 796 316 L 852 316" fill="none" stroke="#3fb950" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#l-arrow-green-dark)">
+    <animate attributeName="stroke-dashoffset" from="16" to="0" dur="2.6s" repeatCount="indefinite" />
+  </path>
+  <text x="824" y="306" text-anchor="middle" fill="#3fb950" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">FIFO</text>
+</svg>
